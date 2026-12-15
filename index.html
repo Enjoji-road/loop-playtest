@@ -239,7 +239,7 @@ if(msg){let m=root.querySelector('aside');setTimeout(()=>{if(m.isConnected)m.rem
 root.querySelectorAll('[data-a^="cw"],[data-a^="cc"]').forEach(el=>el.setAttribute('aria-label',(+el.dataset.a[2]?'右':'左')+'の輪を'+(el.dataset.a[1]==='w'?'時計回り':'反時計回り')))
 root.querySelectorAll('textarea').forEach((el,j)=>el.value=s.notes[j]||'')
 if(top)root.scrollIntoView({block:'start'})
-if(fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){root.querySelectorAll('.hit,#out,strong').forEach(el=>el.animate?.([{opacity:.2,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],280));fx=false}
+if(fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){root.querySelectorAll('.sheet .cells span,.hit,#out,strong').forEach(el=>el.animate?.([{color:'transparent'},{color:'currentColor'}],280));fx=false}
 save()
 }
 function caret(el){
