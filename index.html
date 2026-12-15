@@ -128,21 +128,49 @@
 .iv:not(.clear) .final{margin:8px auto}
 .iv .closed{animation:appear .45s ease-out}
 .iv .on{position:relative}
+.iv .nineGrid,.iv .names{position:relative;width:100%;max-width:342px;margin:7px auto 14px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center}
+.iv .nineGrid>.cells{grid-column:1/-1}
+.iv .nineGrid span{width:auto;flex:1;height:44px}
+.iv .names b{font-size:25px}
+.iv .nineNow,.iv .moving{grid-template-columns:2fr 3fr 4fr}
+.iv .nineGrid u{position:absolute;top:0;bottom:0;left:33.33333%;width:11.11111%;pointer-events:none;border-left:3px solid var(--a)}
+.iv .nineGrid u+u{left:66.66667%}
+.iv .nineNow u{transform:translateX(-100%)}
+.iv .shift u{animation:slideMark .55s ease both}
+@keyframes slideMark{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.iv .nineNow label{position:relative;min-width:0}
+.iv .nineNow label:focus-within{outline:2px solid var(--a);z-index:1}
+.iv .nineNow input{position:absolute;opacity:.01;inset:0;padding:0;cursor:text}
+.iv .nineNow:has(input) span{background:#f0faf6}
+.iv .send{font:bold 16px monospace;min-height:48px;color:var(--a);background:var(--p);padding:6px;margin:6px auto;min-width:112px}
+.iv .ledger .send{width:41%;margin:0}
+.iv .bridge{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;margin:9px 0}
+.iv .bridge small{font:600 clamp(10px,3vw,13px) monospace;letter-spacing:0}
+.iv .bridge b{font:700 17px monospace}
+.iv .bridge em{display:inline-block;min-width:46px;padding:6px 3px;font:700 16px monospace;background:var(--p);border-radius:5px;margin:0 2px}
+.iv .spare{display:inline-block}
+.iv .final+ .row button{min-width:44px}
+.iv .nineNow .cells span.current{box-shadow:inset 0 -3px var(--a)}
+.iv .oldInk{position:absolute;inset:0;animation:eraseInk .55s both;pointer-events:none}
+.iv .nineNow:focus-within .oldInk{display:none}
+.iv .delivery{display:inline-block}
+@keyframes eraseInk{0%,18%{opacity:1}85%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.iv .oldInk{display:none}}
 </style></head><body><main></main><script>function mount(root){
 const C=[[["人参", "CARROT", "NINJIN", 1], ["砂", "SAND", "SUNA", 2], ["種", "SEED", "TANE", 1], ["宿題", "HOMEWORK", "SHUKUDAI", 1]], [["豆", "BEAN", "MAME", 4], ["丸い", "ROUND", "MARUI", 3], ["手紙", "LETTER", "TEGAMI", 4], ["試合", "MATCH", "SHIAI", 1], ["米", "RICE", "KOME", 4], ["軽い", "LIGHT", "KARUI", 3]], [["鷲", "EAGLE", "WASHI", 1], ["旅", "TRIP", "TABI", 4], ["嘘", "LIE", "USO", 2], ["時計", "CLOCK", "TOKEI", 4]], [["蟻", "ANT", "ARI", 1], ["林檎", "APPLE", "RINGO", 4], ["風", "WIND", "KAZE", 2], ["肉", "MEAT", "NIKU", 2], ["骨", "BONE", "HONE", 3]], [["芝", "GRASS", "SHIBA", 1], ["蟹", "CRAB", "KANI", 3], ["塩", "SALT", "SHIO", 4], ["鷲", "EAGLE", "WASHI", 1]], [["歴史", "HISTORY", "REKISHI", 1], ["子犬", "PUPPY", "KOINU", 5], ["海", "SEA", "UMI", 2], ["牙", "FANG", "KIBA", 3], ["壁", "WALL", "KABE", 2]]],W=[1,2].flatMap(k=>C.map(c=>c.map(x=>x[k][x[3]-1]).join('')))
-const version='v0.5.2-playtest'
+const version='v0.6.0-playtest'
 const iconIDs=[[0,1,2,3],[4,5,6,7,8,9],[10,11,12,13],[14,15,16,17,18],[30,19,20,10],[21,22,23,24,31]]
 const centers=[[137,140],[354,140],[595,140],[812,149],[1026,150],[1246,145],[125,386],[355,391],[579,391],[794,390],[1013,389],[1252,397],[123,616],[356,619],[576,619],[789,618],[1015,617],[1247,618],[121,826],[350,825],[573,826],[789,825],[1008,825],[1248,825],[119,1033],[350,1039],[564,1032],[779,1037],[1017,1036],[1254,1034]]
 const icon=n=>{if(n>=30)return '<span class="icon newicon n'+n+'"></span>';let [x,y]=centers[n],w=[241,241,218,199,207][Math.floor(n/6)],h=[234,213,213,195,204][Math.floor(n/6)]
 if(n===4)w=187;if(n===3)w=216;if(n===26)w=196;if(n===28)y=1038;if([0,1,2,5,6,8,9,10,11,12,16,17,19,23,25,28].includes(n))w=({0:192,1:217,2:190,5:205,6:205,8:194,9:200,10:220,11:214,12:241,16:215,17:229,19:226,23:228,25:214,28:222})[n]
 return '<span class="icon" style="--w:'+w+';--h:'+h+';background-size:'+137400/w+'% '+114500/h+'%;background-position:'+(x-w/2)*100/(1374-w)+'% '+(y-h/2)*100/(1145-h)+'%"></span>'}
-const survey=['一番ひらめいた瞬間','一番詰まったところ','作業に感じたところ','分かりにくかった操作','ロゴが謎だと気付いた時点','ALIEN を選んだ理由','全体の感想']
+const survey=['最後の問題は、どのように考えて完成させましたか？','一番面白かったところはどこですか？','分かりにくかったところはありますか？','一番ひらめいた瞬間','一番詰まったところ','作業と感じたところ','分かりにくかった操作','ロゴが謎だと気付いた時点','全体の感想']
 function feedback(){
  return '<details class="feedback"><summary>試遊記録'+(s.t===10?'・感想':'')+'</summary><p>操作と回答はこの端末に保存されます。自動送信はありません。名前や連絡先は書かないでください。</p>'+(s.t===10?survey.map((q,j)=>'<label>'+q+'（任意）<textarea maxlength="1500" data-survey="'+j+'"></textarea></label>').join(''):'')+b('export','記録を保存（JSON）','wide')+'</details>'
 }
 function report(){
  let count=re=>s.log.filter(x=>re.test(x.action)).length
- return {version,importedFrom:s.importedFrom||null,earlyAnswers:s.early.filter(Boolean),cleared:s.t===10,totalMs:s.end??elapsed(),stage:s.t,questionMs:s.times,rounds:count(/^番号の周回$/),switches:count(/^(one\d|all|swap\d|strip\d)$/),events:s.log,feedback:Object.fromEntries(survey.map((q,i)=>[q,s.notes[i]||'']))}
+ return {version,previousReplay:s.previousReplay||null,legacyNotes:s.legacyNotes||null,importedFrom:s.importedFrom||null,earlyAnswers:s.early.filter(Boolean),cleared:s.t===10,totalMs:s.end??elapsed(),stage:s.t,questionMs:s.times,rounds:count(/^番号の周回$/),switches:count(/^(one\d|all|swap\d|strip\d)$/),events:s.log,feedback:Object.fromEntries(survey.map((q,i)=>[q,s.notes[i]||'']))}
 }
 const elapsed=()=>Math.max(0,Date.now()-s.since)
 const shifts=[[1,0,1,1],[0,3,0,3,1,3],[1,3,4,1],[0,1,4,5,5],[0,3,5,0],[1,3,4,3,1]]
@@ -158,44 +186,72 @@ function trace(){
  svg.querySelector('path').setAttribute('d',d)
 }
 let observer=new ResizeObserver(trace)
-function notebook(){return '<div class="book">'+record()+'</div>'+(s.t>0&&s.t<8?'<details><summary>これまでの答え</summary>'+ids.map(i=>row(N(i)+word(W[i])+(s.t>=5||s.seen[i]?word(W[i+6]):''))).join('')+'</details>':'')+'<div class="samples">'+cap('見　本')+nine()+eleven()+'</div>'}
+const views=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting&&e.target.isConnected&&s.t===9&&s.v==='record'){
+  log('recordVisible',e.target.dataset.seen);views.unobserve(e.target)
+ }
+},{threshold:.25,rootMargin:'-60px 0px 0px'})
+function notebook(){
+if(s.t===9&&s.opened)return journal()
+if(s.t===3)return record()+nine()+archiveI()+eleven()
+return '<div class="book">'+record()+'</div>'+(s.t>0&&s.t<8?'<details><summary>これまでの答え</summary>'+ids.map(i=>row(N(i)+word(W[i])+(s.t>=5||s.seen[i]?word(W[i+6]):''))).join('')+'</details>':'')+'<div class="samples">'+cap('見　本')+nine()+eleven()+'</div>'}
 const tips=['根菜 砂時計の中 芽のもと 家で解く課題','一粒 形・〇〇い 便箋と封筒 チームの対戦 穀物 重いの反対','白い頭の猛禽 短い旅行 真実の反対 壁掛け','働き者の虫 果物 吹くもの 食肉全般 一本','庭に敷く草 横歩き 食卓の調味料 大型の猛禽','過去を学ぶ教科 幼い犬 水平線まで続く水 蛇の歯一本・Fから れんがの構造物'].map(s=>s.split(' '))
-const key='loop-playtest.v52.player', paths=[[0,5,3,1,4,2],[3,0,4,2,1,5]], ids=[0,1,2,3,4,5],N=i=>'0'+(i+1)
+const key='loop-playtest.v60.player', paths=[[0,5,3,1,4,2],[3,0,4,2,1,5]], ids=[0,1,2,3,4,5],N=i=>'0'+(i+1)
 const hints=[
 ['絵の下のことばも参考に。英語を１行ずつ。','絵を押すと日本語、もう一度押すと綴りを確認できます。'],
 ['すべての問題には正解している。','問題より、記録された答えを見てみよう。','解答記録で、番号順とは違う道を試そう。','前の答えの末尾と次の先頭をそろえる。','CASH の次は HYENA。最後は CASH へ。','01 → 06 → 04 → 02 → 05 → 03 → 01'],
 ['一周に６語。各語から１文字ずつ。','01 から先頭だけを読む。','CHANGE'],
-['何を変えられそう？ 最初の見本を見直そう。','９マスの下段は、同じ絵を日本語で読んだ音。','NI / INU / NEKO'],
+['見本01の「前」と「今」を比べよう。','９マスの区切りが動いた。絵の名前を日本語で声に出すと？','NI / INU / NEKO'],
 ['見本と同じように、解いた問題の表記も変えよう。','６問すべてを日本語の読みに切り替える。'],
 ['最初の輪の３番目はどれ？','04 から、前回と同じつなぎ方で。','04 → 01 → 05 → 03 → 02 → 06 → 04'],
 ['今回も最初の札から１文字ずつ。','先頭を読むと ANSWER。'],
 ['順番はそのままで、表記を１問だけ戻す。','前後につながる両端は変えられない。','04 の AGAIN を ALIEN に。両端の内側も覚えておこう。'],
-['外れた語の意味は「もう一度」。','ALIEN の両端を除くと？ 記録にある見本と見比べよう。','11 マスを保って、１語だけ切り替える。','LIE を USO に。今の結果、THE、前の結果の順。'],
-['完成した輪は二つ。どこかで同じ形を見ていない？','二つとも、初めからここにあった。','上のロゴを押して、二つの O を調べよう。','記録を押すと中央に置ける。二つの輪で１語を共有しよう。','ALIEN と AGAIN を合わせ、LIE を含む方を使う。'],[]]
-function fresh(t=0){return {early:ids.map(()=>null),pending:false,proof:'',draft:C.map(c=>c.map(()=>'')),unlocked:t>4,solved:t?6:0,t,v:t===0||t===10?'home':t===3||t===8?'record':t===4?'q':'record',i:0,rows:C.map(c=>c.map(x=>t?x[1]:'')),m:ids.map(()=>t>=5?1:0),p:t===1?[0]:t===2?paths[0].concat(0):t===6?paths[1].concat(3):[],nine:t>3?['NI','INU','NEKO']:['','',''],read:'',swap:t>7?3:-1,strip:t>=9?1:-1,r:t===10?[2,0]:[0,3],chosen:t===10?'ALIEN':'',log:[],since:Date.now(),help:{},tips:{},opt:{guide:1,ends:1,mode:0,turn:1},started:t>0,notes:[],seen:ids.map(()=>t>=5),times:[],end:null,version}}
-let celebrate=false,s=fresh(),persist=true,msg='',show=false,fx=false
+['外れた語の意味は「もう一度」。','ALIEN の両端を除くと？ 記録にある見本と見比べよう。','11 マスを保って、１語だけ切り替える。','LIE を USO に。今の矢印を押して、THE の前に送ろう。'],
+['完成した輪は二つ。どこかで同じ形を見ていない？','二つとも、初めからここにあった。','上のロゴを押して、二つの O を調べよう。','二つの輪で１語を共有しよう。前後の文字を見比べて。','両方の輪で、左が A、右が N になるように回そう。','指示を作ったときの操作を、記録でもう一度。','見本02の「前」の矢印から LIE を送って、つなごう。'],[]]
+function fresh(t=0){return {source:null,opened:false,early:ids.map(()=>null),pending:false,proof:'',draft:C.map(c=>c.map(()=>'')),unlocked:t>4,solved:t?6:0,t,v:t===0||t===10?'home':t===3||t===8?'record':t===4?'q':'record',i:0,rows:C.map(c=>c.map(x=>t?x[1]:'')),m:ids.map(()=>t>=5?1:0),p:t===1?[0]:t===2?paths[0].concat(0):t===6?paths[1].concat(3):[],nine:t>3?['NI','INU','NEKO']:['','',''],read:'',swap:t>7?3:-1,strip:t>=9?1:-1,r:t===10?[2,0]:[0,3],chosen:t===10?'ALIEN':'',log:[],since:Date.now(),help:{},tips:{},opt:{guide:1,ends:1,mode:0,turn:1},started:t>0,notes:[],seen:ids.map(()=>t>=5),times:[],end:null,version}}
+let animateNine=false, sent=false, celebrate=false,s=fresh(),persist=true,msg='',show=false,fx=false
 try{
  let raw=localStorage.getItem(key)
- let d=JSON.parse(raw??localStorage.getItem(key.replace('.v52.','.v51.')))
- if(!raw&&d?.version==='v0.5.1-playtest'){
-   d.importedFrom=d.version;d.version=version;d.early=ids.map(()=>null);d.pending=false;d.proof=''
+ let d=JSON.parse(raw??localStorage.getItem('loop-playtest.v52.player')??localStorage.getItem('loop-playtest.v51.player'))
+ if(!raw&&['v0.5.1-playtest','v0.5.2-playtest'].includes(d?.version)){
+   if(!d.early){d.early=ids.map(()=>null);d.pending=false;d.proof=''}
+   d.importedFrom=d.version;d.version=version
+   d.legacyNotes=d.notes;d.notes=[]
+   d.opened=d.t===9&&d.v==='home'
+   d.source=null
+   if(d.t!==10)d.chosen=''
+   if(d.t===9)d.help[9]=0
  }
- if(d&&Array.isArray(d.early)&&d.early.length===6&&typeof d.proof==='string'&&/^[A-Z]*$/.test(d.proof)&&d.version===version&&Number.isInteger(d.t)&&d.t>=0&&d.t<=10&&ids.includes(d.i)&&['q','home','record'].includes(d.v)&&C.every((c,i)=>c.every((x,j)=>/^[A-Z]*$/.test(d.rows[i][j])&&d.rows[i][j].length<=x[1].length&&(i>=d.solved||d.rows[i][j]===x[1])))&&d.r.length===2&&d.r.every(x=>ids.includes(x))&&d.p.every(x=>ids.includes(x))&&[...d.nine,d.read,d.chosen].every(v=>/^[A-Z]*$/.test(v))&&d.m.length===6&&d.m.every(v=>v===0||v===1)&&Array.isArray(d.log)&&d.opt&&d.seen&&d.notes&&d.times&&d.help&&d.tips)s=d
+ if(d&&Array.isArray(d.nine)&&d.nine.length===3&&(d.source===null||Number.isInteger(d.source)&&d.source>=0&&d.source<16)&&Array.isArray(d.early)&&d.early.length===6&&typeof d.proof==='string'&&/^[A-Z]*$/.test(d.proof)&&d.version===version&&Number.isInteger(d.t)&&d.t>=0&&d.t<=10&&ids.includes(d.i)&&['q','home','record'].includes(d.v)&&C.every((c,i)=>c.every((x,j)=>/^[A-Z]*$/.test(d.rows[i][j])&&d.rows[i][j].length<=x[1].length&&(i>=d.solved||d.rows[i][j]===x[1])))&&d.r.length===2&&d.r.every(x=>ids.includes(x))&&d.p.every(x=>ids.includes(x))&&[...d.nine,d.read,d.chosen].every(v=>/^[A-Z]*$/.test(v))&&d.m.length===6&&d.m.every(v=>v===0||v===1)&&Array.isArray(d.log)&&d.opt&&d.seen&&d.notes&&d.times&&d.help&&d.tips)s=d
 }catch{try{localStorage.removeItem(key)}catch{persist=false}}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(s))}catch{persist=false}}
-const log=(action,detail=null)=>{s.log.push({ms:s.started?elapsed():0,stage:s.t,screen:s.v,question:detail?.card||s.i+1,action,detail});save()}
+const log=(action,detail=null)=>{s.log.push({ms:s.started?elapsed():0,at:new Date().toISOString(),stage:s.t,screen:s.v,question:detail?.card||s.i+1,action,detail});save()}
 function go(t,v='record'){s.t=t;s.v=v;if(t===10)s.end=elapsed();s.p=t===1?[0]:[];s.read='';show=false;log('到達',t)}
 const b=(a,t,c='')=>'<button type="button" data-a="'+a+'" class="'+c+'">'+t+'</button>', row=x=>'<div class="row">'+x+'</div>',box=x=>'<section>'+x+'</section>',cap=x=>'<small>'+x+'</small>',title=x=>'<h2>'+x+'</h2>',word=w=>'<strong><i>'+w[0]+'</i>'+w.slice(1,-1)+'<i>'+w.slice(-1)+'</i></strong>',complete=i=>C[i].every((x,j)=>s.rows[i][j]===x[1]),done=i=>i<s.solved,valid=q=>q.every((w,i)=>w.slice(-1)===q[(i+1)%6][0]),ring=h=>paths[h].map(i=>W[i+h*6]),pair=w=>w[0]+w.slice(-1)
 const cells=(w,n,mark=[])=>'<div class="cells">'+Array.from({length:n},(_,j)=>'<span class="'+(mark.includes(j)?'hit ':'')+(j>=11?'over':'')+'">'+(w[j]||'')+'</span>').join('')+'</div>'
 const inp=(id,v,n,ph='')=>'<input data-id="'+id+'" aria-label="'+(id[0]==='q'?'英語 '+(+id.slice(1)+1):ph||id)+'" value="'+v+'" maxlength="'+n+'" placeholder="'+ph+'" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">'
+const patterns=['N＿','I＿U','N＿＿O']
+function archiveI(){return '<details><summary>解答記録　Ⅰ</summary>'+paths[0].map(i=>row(N(i)+word(W[i]))).join('')+'</details>'}
 function nine(){
-return box(cap('01　／　絵の名前を書く')+row(['2',icon(26),icon(27)].map((p,j)=>'<div class="example">'+p+cells(['TWO','DOG','CAT'][j],3)+'</div>').join(''))+row(s.nine.map((w,j)=>s.t>3?cells(w,j+2):inp('n'+j,w,j+2,['N_','I_U','N__O'][j])).join(''))+(s.t===3?b('nine','確かめる','main'):''))
+ let edit=s.t===3,changed=s.t>=3
+ let old='<div class="nineGrid">'+cells('TWODOGCAT',9)+'<u></u><u></u></div>'
+ let current='<div class="nineGrid nineNow '+(animateNine?'shift':'')+'">'+s.nine.map((v,j)=>'<label>'+cells(edit?v+patterns[j].slice(v.length):v,j+2)+(edit?inp('n'+j,v,j+2,['２','犬','猫'][j]+'の名前・'+(j+2)+'文字'):'')+'</label>').join('')+(animateNine?'<div class="oldInk" aria-hidden="true">'+cells('TWODOGCAT',9)+'</div>':'')+'<u></u><u></u></div>'
+ return box(cap('01　／　絵の名前を書く')+'<div class="names '+(changed?'moving':'')+'"><b>2</b>'+icon(26)+icon(27)+'</div>'+(changed?cap(edit?'今　／　１語ずつ全文を入力':'今')+current+cap('前')+old:old)+(edit?b('nine','確かめる','main'):''))
 }
-const strip=()=>[['CAT','LIE','TIGER'],['NEKO','USO','TORA']][0].map((w,j)=>s.strip===j?['NEKO','USO','TORA'][j]:w)
+const original='CATLIETIGER',marks=[3,4,9],extract=w=>marks.map(i=>w[i]).join('')
+const strip=()=>['CAT','LIE','TIGER'].map((w,j)=>s.strip===j?['NEKO','USO','TORA'][j]:w)
+const readings=()=>[...W,...[0,1].map(h=>ring(h).map(w=>w[0]).join('')),extract(strip().join('')),extract(original)]
+const arrow=(action,text)=>b(action,'<span>'+text+'</span>　↳','send')
 function eleven(){
-let a=strip(),w=a.join(''),n=w.length,z=[3,4,9].map(i=>w[i]).join('')
-return box(cap('02　／　矢印のマスを順に読む')+(s.t>=8?title('◇　11マスを保て。'):'')+row(a.map((v,j)=>'<div>'+[icon(27),icon(12),icon(28)][j]+' '+(s.t===8?b('strip'+j,'⇄ '+v,s.strip===j?'on':''):v)+'</div>').join(''))+cells(w,Math.max(n,11),[3,4,9])+(n!==11?'<p class="bad">'+n+' / 11　'+(n<11?'最後が１マス空く':'１文字はみ出す')+'</p>':s.t<8?title('L I E'):row('<div>今<br><b>'+(s.strip<0?'___':z)+'</b></div> THE <div>前<br><b>LIE</b></div>'))+(s.t===8?b('apply','記録する','main'):''))
+ let a=strip(),w=a.join(''),n=w.length
+ let pics=row(a.map((v,j)=>'<div>'+[icon(27),icon(12),icon(28)][j]+' '+(s.t===8?b('strip'+j,'⇄ '+v,s.strip===j?'on':''):v)+'</div>').join(''))
+ let line=cells(w,Math.max(n,11),marks)
+ if(s.t>=9&&s.opened)return box(cap('02　／　矢印のマスを順に読む')+pics+cap('今')+line+arrow('send14',extract(w))+cap('前')+cells(original,11,marks)+arrow('send15',extract(original)))
+ return box(cap('02　／　矢印のマスを順に読む')+(s.t===8?title('◇　11マスを保て。'):'')+pics+line+
+ (n!==11?'<p class="bad">'+n+' / 11　'+(n<11?'最後が１マス空く':'１文字はみ出す')+'</p>':s.t<8?title('L I E'):
+ (s.t===8&&s.strip===1?arrow('apply',extract(w)):'')+row('<div>今<br><b>'+(s.t===8?'［　　］':extract(w))+'</b></div> THE <div>前<br><b>'+extract(original)+'</b></div>')))
 }
+
 function logo(full=false,solo=-1){
 let svg='<svg viewBox="'+(solo<0?'-2 0 405 152':'-12 -12 178 178')+'" aria-label="LOOP" role="img" xmlns="http://www.w3.org/2000/svg">',clear=s.t===10
 if(solo<0)svg+='<path d="M9 18V134H47 M357 134V18H370A26 26 0 0 1 370 70H357" stroke="currentColor" stroke-width="9" fill="none"/>'
@@ -206,28 +262,46 @@ if(full)svg+='<text x="'+x+'" y="81">'+(h?'Ⅱ':'Ⅰ')+' ↻</text>'
 for(let j of ids){
 let a=(j+(h&&solo<0?3:0))*Math.PI/3-(solo>=0?Math.PI/2:0),X=x+r*Math.cos(a),Y=y+r*Math.sin(a),idx=(j+(solo<0?s.r[h]:0))%6
 if(!j&&solo<0)continue
-svg+='<g transform="translate('+X+' '+Y+')" data-spot="'+h+idx+'">'+(full?'<rect x="-23" y="-12" width="46" height="24" rx="6"/><text y="4">'+(solo<0&&s.chosen===ring(h)[idx]?'—':ring(h)[idx])+'</text>':'<circle r="7"/>')+'</g>'
+svg+='<g transform="translate('+X+' '+Y+')" data-spot="'+h+idx+'">'+(full?'<rect x="-23" y="-12" width="46" height="24" rx="6"/><text y="4">'+(ring(h)[idx])+'</text>':'<circle r="7"/>')+'</g>'
 }
 svg+='</g>'
 }
-if(solo<0)svg+=full?'<rect x="174" y="63" width="52" height="26" rx="7" class="k"/><text x="200" y="80" class="rev">'+(s.chosen||'◇')+'</text>':'<circle cx="200" cy="76" r="7"/>'
+if(solo<0)svg+=full?'<rect x="174" y="63" width="52" height="26" rx="7" class="k"/><text x="200" y="80" class="rev">'+(s.t===10?s.chosen:s.t===9&&s.source!==null?centerLabel():'◇')+'</text>':'<circle cx="200" cy="76" r="7"/>'
 return svg+'</svg>'
 }
+function outside(h){let a=ring(h),i=s.r[h];return [...a.slice(i+1),...a.slice(0,i)]}
+function edges(h){let a=outside(h);return a[4].slice(-1)+a[0][0]}
+function middle(){return readings()[s.source]||''}
+function spell(h){let e=edges(h);return e[0]+middle()+e[1]}
+function centerLabel(){let text=spell(0)===spell(1)?spell(0):middle();return text.length>6?'…':text}
 function assembly(){
- let sides=[0,1].map(h=>{let a=ring(h),i=s.r[h];return [s.chosen,...a.slice(i+1),...a.slice(0,i)]})
- let used=new Set(sides.flat().filter(Boolean)),left=W.filter(w=>!used.has(w))
- return {used,left,ok:!!s.chosen&&used.size===11&&sides.every(valid)}
+ const w=s.t===10?s.chosen:spell(0),sides=[0,1].map(h=>[w,...outside(h)])
+ const used=new Set(sides.flat()),left=W.filter(x=>!used.has(x))
+ const ends=edges(0)===edges(1)
+ const ok=ends&&W.includes(w)&&used.size===11&&sides.every(valid)
+ return {ends,ok,left,center:w,complete:ok&&s.source===15&&middle()==='LIE'&&w==='ALIEN'}
+}
+function journal(){
+ const r=readings()
+ return title('USE THE LIE')+cap('解答記録　Ⅰ ／ Ⅱ')+
+ '<div class="ledger">'+ids.map(i=>row(arrow('send'+i,W[i])+N(i)+arrow('send'+(i+6),W[i+6]))).join('')+'</div>'+
+ row([0,1].map(h=>'<div style="width:48%">'+logo(true,h)+arrow('send'+(12+h),r[12+h])+'</div>').join(''))+
+ '<div class="samples">'+cap('見　本')+nine()+eleven()+'</div>'
 }
 function finish(){
- let {used,left}=assembly(),closed=s.t===10
  let top='<div class="final">'+logo(true)+'</div>'
- if(closed)return top+b('again',left[0],'main '+(celebrate?'replay':''))+cap('LOOP COMPLETE')+title('CLEAR')+'<div class="answer">A<mark>LIE</mark>N</div>'
+ if(s.t===10)return top+b('again',assembly().left[0],'main '+(celebrate?'replay':''))+cap('LOOP COMPLETE')+title('CLEAR')+'<div class="answer">A<mark>LIE</mark>N</div>'
  let controls=row([0,1].map(h=>row(b('cc'+h,'↶')+(h?'Ⅱ':'Ⅰ')+b('cw'+h,'↷'))).join(''))
- let parts=ids.map(i=>row([i,i+6].map((k,h)=>{let w=W[k];return b('place'+k,word(w)+' <small>'+(s.chosen===w?'中央':used.has(w)?(h?'Ⅱ':'Ⅰ'):'手元')+'</small>',s.chosen===w?'on':'')}).join('<span>'+N(i)+'</span>'))).join('')
- return top+controls+cap('USE THE LIE')+row(b('remove','中央を外す')+b('link','つなぐ','join'))+cap('解答記録　／　配置 '+used.size+' ・ 手元 '+left.length)+'<div class="parts">'+parts+'</div>'
+ let preview=[0,1].map(h=>{
+  let a=outside(h),e=edges(h)
+  return '<div class="bridge"><small>'+(h?'Ⅱ':'Ⅰ')+'　'+a[4]+' →</small><b>'+e[0]+'<em>'+(middle()||'　')+'</em>'+e[1]+'</b><small>'+ '→ '+a[0]+'</small></div>'
+ }).join('')
+ let spare=[0,1].map(h=>ring(h)[s.r[h]]).filter(w=>!middle()||spell(0)!==spell(1)||w!==spell(0)).map(w=>'<span class="'+(w==='AGAIN'?'spare':'')+'">'+w+'</span>').join('　')
+ return top+controls+cap('USE THE LIE')+box(preview)+row(b('remove','外す')+b('link','つなぐ','join'))+cap('手元　／　'+spare)
 }
+
 function home(){
-return (s.t>=9?finish():'<div class="cover">'+logo()+'</div>'+b('start',s.started?'RESUME':'START','main')+'<p>はじめは上段の見本にならって、<br>絵の名前を英語で書こう。<br>矢印が通る文字を順に読もう。</p>')+(s.t<9?nine()+eleven():'')
+return (s.t>=9?finish():'<div class="cover">'+logo()+'</div>'+b('start',s.started?'RESUME':'START','main')+'<p>見本にならって、<br>絵の名前を英語で書こう。<br>矢印が通る文字を順に読もう。</p>')+(s.t<9?nine()+eleven():'')
 }
 const retry=()=>s.t===4&&!s.unlocked
 function matches(i,rows){
@@ -244,7 +318,7 @@ function question(){
 let i=s.i,k=s.m[i],c=C[i],good=done(i)&&!retry(),p=Math.max(...c.map(x=>x[3])),size=Math.max(...c.map((x,j)=>shifts[i][j]+x[1].length))
 return '<div class="step"><b>'+N(i)+'</b>'+ids.map(z=>'<span class="'+(z===i?'now':done(z)?'solved':'')+'">'+(done(z)?'✓':N(z))+'</span>').join('')+'</div>'+(s.t>=4?switches():'')+'<div class="sheet" style="--n:'+size+'"><svg aria-hidden="true"><path/></svg>'+c.map(([jp,e,r,pos],j)=>{
 let v=retry()?s.draft[i][j]:k?r:s.rows[i][j],l=s.tips[i+'-'+j]||0
-return '<div class="line">'+b('tip'+j,icon(iconIDs[i][j])+'<em>'+(l===2?(retry()?r:e):l?jp:tips[i][j])+'</em>','pic')+'<label class="fill '+(good?'locked':'')+'" style="grid-column:'+(shifts[i][j]+2)+' / span '+e.length+'">'+cells(v,e.length,[pos-1])+(!good&&!s.pending?inp('q'+j,v,e.length):'')+'</label></div>'}).join('')+'</div>'+box(cap(good?(s.solved===6?'✓　全６問 正解':'✓　記録済み'):'読み取った文字')+(s.pending?inp('proof',s.proof,W[i+6].length,'矢印の文字を入力'):'<div id="out">'+output()+'</div>'))+(s.pending?b('prove','記録する','main')+b('edit','記入に戻る'):good?b('next','NEXT　→','main'):b('check','確かめる','main')+'<p>絵を押すとヒント、もう一度で綴り。</p>')+(!s.t&&!good&&s.early[i]?box('その答えも記録しました。<br>今は上段の見本にならって解こう。'+row(b('blank','空欄にする')+b('record','見本を見る'))):'')+(s.t>=1?b('record','解答記録','wide'):'')
+return '<div class="line">'+b('tip'+j,icon(iconIDs[i][j])+'<em>'+(l===2?(retry()?r:e):l?jp:tips[i][j])+'</em>','pic')+'<label class="fill '+(good?'locked':'')+'" style="grid-column:'+(shifts[i][j]+2)+' / span '+e.length+'">'+cells(v,e.length,[pos-1])+(!good&&!s.pending?inp('q'+j,v,e.length):'')+'</label></div>'}).join('')+'</div>'+box(cap(good?(s.solved===6?'✓　全６問 正解':'✓　記録済み'):'読み取った文字')+(s.pending?inp('proof',s.proof,W[i+6].length,'矢印の文字を入力'):'<div id="out">'+output()+'</div>'))+(s.pending?b('prove','記録する','main')+b('edit','記入に戻る'):good?b('next','NEXT　→','main'):b('check','確かめる','main')+'<p>絵を押すとヒント、もう一度で綴り。</p>')+(!s.t&&!good&&s.early[i]?box('その答えも記録しました。<br>今は絵の名前を英語で書こう。'+row(b('blank','空欄にする')+b('record','見本を見る'))):'')+(s.t>=1?b('record','解答記録','wide'):'')
 }
 function output(){return C[s.i].map(([jp,e,r,p],j)=>(retry()?s.draft[s.i][j]:s.m[s.i]?r:s.rows[s.i][j])[p-1]||'·').join(' ')}
 function switches(){if(retry())return cap('CHANGE')+word(W[s.i])+row(b('view'+((s.i+5)%6),'← 前の問題')+b('view'+((s.i+1)%6),'次の問題 →'));return s.t!==4&&s.t!==5?'':row((s.opt.mode!==2?b('one'+s.i,'⇄ この問'):'')+(s.opt.mode!==1?b('all','⇄ 全６問'):'')+cap(s.m[s.i]?'ローマ字':'英語'))}
@@ -258,29 +332,47 @@ if(t===1||t===5){
 return cap('記録　'+(h?'Ⅱ':'Ⅰ'))+title('次に進む問題を選ぶ')+(h?box('Ⅰ　01 → 06 → 04 → 02 → 05 → 03<br>'+['二度とも入口と出口が同じ札から。','Ⅰ の３番目から。','04 から。'][s.opt.guide]):'01 から出発。')+' ６問を一度ずつ選ぼう。'+list(h)+box(s.p.map(N).join(' → ')||'—')+row(b('undo','１つ戻す')+b('reset','並べ直す'))+b('path','確かめる','main')
 }
 if(t===2||t===6)return cap('記録　'+(h?'Ⅱ':'Ⅰ'))+box(paths[h].map(i=>'<div class="ordered">'+N(i)+'　'+word(W[i+h*6])+'</div>').join('')+'<div class="closed">↺ '+N(paths[h][0])+'</div>')+inp('read',s.read,6,'_ _ _ _ _ _')+b('read','読む','main')
-if(t===3)return title('CHANGE')+logo(true,0).replace('<svg','<svg style="width:56%"')
+if(t===3)return title('CHANGE')+cap('Ⅰ　01 → 06 → 04 → 02 → 05 → 03 → 01')
 if(retry())return title('CHANGE')+offer()+'<div class="grid">'+ids.map(i=>b('view'+i,N(i)+' '+word(W[i]))).join('')+'</div>';if(t===4)return title('CHANGE')+(s.opt.mode===1?'':b('all','⇄ 全６問'))+ids.map(i=>row(b('view'+i,N(i)+'　'+word(W[i+6*s.m[i]]))+(s.opt.mode===2?'':b('one'+i,'⇄')))).join('')
 if(t===7)return cap('ANSWER')+title('◇　ひとつだけ変えよ。<br>ただし、輪を保て。')+paths[1].map(i=>row(N(i)+word(W[i+(s.swap===i?0:6)])+b('swap'+i,'⇄',s.swap===i?'on':''))).join('')+b('keep','確かめる','main')
 let rec=row([0,1].map(j=>'<div style="width:49%">'+cap(j?'ANSWER':'CHANGE')+logo(true,j)+'</div>').join(''))
-return (t===8?cap('◇　04')+box(row('<div>今<br>'+word('ALIEN')+'</div><div>前<br>'+word('AGAIN')+'</div>')):title('USE THE LIE'))+rec+(t===8?'<p>◇　'+word('AGAIN')+'</p>':'')+archive()
+return (t===8?cap('◇　04')+box(row('<div>今<br>'+word('ALIEN')+'</div><div>前<br>'+word('AGAIN')+'</div>')):title('<span class=delivery>USE</span> THE LIE'))+rec+(t===8?'<p>◇　'+word('AGAIN')+'</p>':'')+archive()
 }
 function archive(){return '<details><summary>解答記録　Ⅰ ／ Ⅱ</summary>'+ids.map(i=>row(N(i)+word(W[i])+word(W[i+6]))).join('')+'</details>'}
 function render(top=true){
-let t=s.t,hi=retry()?['見本の下の段と、前に解いた絵を比べよう。','好きな１問で、絵の名前を日本語の読みで書いてみよう。','絵を２回押すと綴りを確認できます。']:hints[t],n=s.help[t]||0
-root.innerHTML='<div class="iv g'+s.opt.ends+(t===10?' clear':'')+(celebrate?' win':'')+'">'+'<header>'+b('home',logo(),'mini')+(s.started&&t<10?b('q','問題')+b('record','記録'+(t===1?' •':'')):'')+(t<10?b('hint','ヒント'):'')+'</header>'+(!persist?'この画面を閉じると記録が消えます。':'')+(show?box(hi.slice(0,n).join('<br>')+(n<hi.length?b('more','次のヒント'):'')+b('hide','閉じる')):'')+'<article>'+(s.v==='home'?home():s.v==='q'?question():notebook())+'</article>'+(msg?'<aside role="status">'+msg+'</aside>':'')+(s.started?feedback():'')+'<footer>LOOP　 /　 PLAYTEST　 05</footer></div>'
+let t=s.t,hi=retry()?['見本の「今」と、前に解いた絵を比べよう。','好きな１問で、絵の名前を日本語の読みで書いてみよう。','絵を２回押すと綴りを確認できます。']:hints[t],n=s.help[t]||0
+root.innerHTML='<div class="iv g'+s.opt.ends+(t===10?' clear':'')+(celebrate?' win':'')+'">'+'<header>'+b('home',logo(),'mini')+(s.started&&t<10?b('q','問題')+b('record','記録'+(t===1?' •':'')):'')+(t<10?b('hint','ヒント'):'')+'</header>'+(!persist?'この画面を閉じると記録が消えます。':'')+(show?box(hi.slice(0,n).join('<br>')+(n<hi.length?b('more','次のヒント'):'')+b('hide','閉じる')):'')+'<article>'+(s.v==='home'?home():s.v==='q'?question():notebook())+'</article>'+(msg?'<aside role="status">'+msg+'</aside>':'')+(s.started?feedback():'')+'<footer>LOOP　 /　 PLAYTEST　 06</footer></div>'
+views.disconnect()
+if(t===9&&s.v==='record'){
+ for(let [selector,id] of [['.ledger','answers'],['.book svg','rings'],['[data-a=send12]','rings'],['.nineNow','nine'],['[data-a=send14]','now'],['[data-a=send15]','before']]){
+  const item=root.querySelector(selector)
+  if(item){item.dataset.seen=id;views.observe(item)}
+ }
+}
 observer.disconnect();let sheet=root.querySelector('.sheet');if(sheet){trace();observer.observe(sheet)}
 if(msg){let m=root.querySelector('aside');setTimeout(()=>{if(m.isConnected)m.remove()},4200)}root.querySelectorAll('.mini').forEach(el=>el.setAttribute('aria-label','LOOP'))
 root.querySelectorAll('[data-a^="cw"],[data-a^="cc"]').forEach(el=>el.setAttribute('aria-label',(+el.dataset.a[2]?'右':'左')+'の輪を'+(el.dataset.a[1]==='w'?'時計回り':'反時計回り')))
 root.querySelectorAll('textarea').forEach((el,j)=>el.value=s.notes[j]||'')
 if(top)root.scrollIntoView({block:'start'})
+if(t===3&&root.querySelector('.nineNow')&&!s.nineShown){
+ s.nineShown=true;log('nineShown')
+}
+animateNine=false
+if(sent&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ root.querySelectorAll('.bridge em,.delivery').forEach(el=>el.animate?.([{opacity:.1,transform:'translateY(10px)'},{opacity:1,transform:'none'}],350))
+}
+sent=false
 if(fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){root.querySelectorAll('.sheet .cells span,.hit,#out,strong').forEach(el=>el.animate?.([{color:'transparent'},{color:'currentColor'}],280));fx=false}
 save()
 }
 function caret(el){
- if(!el?.dataset?.id?.startsWith('q'))return
+ if(!/^[qn]/.test(el?.dataset?.id||''))return
  let pos=el.selectionStart
  el.previousElementSibling.querySelectorAll('span').forEach((x,j)=>x.classList.toggle('current',j===pos))
 }
+root.addEventListener('toggle',e=>{
+ if(e.target.open&&e.target.dataset.book&&s.t===9)log('recordOpened',e.target.dataset.book)
+},true)
 root.onkeyup=e=>caret(e.target)
 root.onfocusin=e=>caret(e.target)
 root.oncompositionend=e=>root.oninput({target:e.target});root.oninput=e=>{
@@ -290,7 +382,11 @@ if(!id||e.isComposing)return
 let v=el.value.normalize('NFKC').toUpperCase().replace(/[^A-Z]/g,'').slice(0,el.maxLength)
 if(el.value!==v)el.value=v;caret(el)
 if(id==='proof')s.proof=v;else if(id==='read')s.read=v
-else if(id[0]==='n')s.nine[+id[1]]=v
+else if(id[0]==='n'){
+ if(!s.nineStarted&&v){s.nineStarted=true;log('nineInputStart')}
+ let j=+id[1];s.nine[j]=v
+ el.previousElementSibling.querySelectorAll('span').forEach((x,i)=>x.textContent=v[i]||patterns[j][i])
+}
 else {(retry()?s.draft:s.rows)[s.i][+id[1]]=v;el.previousElementSibling.querySelectorAll('span').forEach((x,i)=>x.textContent=v[i]||'');root.querySelector('#out').textContent=output()}
 save()
 }
@@ -301,15 +397,16 @@ root.onpointercancel=()=>touch=null
 root.onpointerup=e=>{if(!touch)return;let [h,x,y]=touch;touch=null;if(Math.abs(e.clientX-x)>26&&Math.abs(e.clientX-x)>Math.abs(e.clientY-y)){log('swipe',h);act((e.clientX>x?'cw':'cc')+h);block=Date.now()+120}}
 root.onclick=e=>{caret(e.target);if(Date.now()<block)return;let a=e.target.closest('button')?.dataset.a,spot=e.target.closest('.final [data-spot]')?.dataset.spot;if(a)act(a);else if(spot&&s.opt.turn===2&&s.t===9)act('spot'+spot)}
 function act(a){
-let origin=root.querySelector('[data-a=place9]')?.getBoundingClientRect();let t=s.t,i=+a.slice(-1),k=a.replace(/[0-9]+$/,''),top=false
+let fromArrow=(a==='apply'||a.startsWith('send'))?root.querySelector('[data-a="'+a+'"] span')?.getBoundingClientRect():null
+let origin=root.querySelector('.spare')?.getBoundingClientRect();let t=s.t,i=+a.slice(-1),k=a.replace(/[0-9]+$/,''),top=false
 celebrate=false;msg='';log(a)
 function fail(x,v=''){msg=x;log('不成立',v||x)}
 function move(v){s.v=v;top=true;show=false}
 if(a==='export'){let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(report(),null,2)],{type:'application/json'}));el.download='LOOP-session.json';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000);return}
-else if(a==='home'){move('home')}
+else if(a==='home'){if(t===9)s.opened=true;move('home')}
 else if(a==='hint'||a==='more'||a==='hide'){show=a==='more'||(a==='hint'&&!show);if(show&&(!s.help[t]||a==='more')){s.help[t]=(s.help[t]||0)+1;log('ヒント',s.help[t])}top=true}
 else if(a==='start'){if(!s.started){s.since=Date.now();s.started=true;log('開始')}move(!t||t===4?'q':'record')}
-else if(a==='q'||a==='record')move(a)
+else if(a==='q'||a==='record'){move(a);if(t===9&&s.opened&&a==='record')log('journalOpened')}
 else if(k==='tip'){let id=s.i+'-'+i;s.tips[id]=((s.tips[id]||0)+1)%3}
 else if(a==='edit'){s.pending=false;s.proof=''}
 else if(a==='blank'&&!t&&s.early[s.i]){s.rows[s.i].fill('');s.pending=false;s.proof=''}
@@ -324,7 +421,7 @@ else if(a==='prove'&&!t&&s.pending&&matches(s.i,s.rows[s.i])){
    s.pending=false;s.proof=''
    log('earlyAnswerSaved',{...rec})
   }else{s.pending=false;s.proof=''}
-  msg='その答えも記録しました。今は上段の見本にならって解こう。'
+  msg='その答えも記録しました。今は絵の名前を英語で書こう。'
  }
 }
 else if(a==='reuse'&&retry()&&s.nine.join('/')==='NI/INU/NEKO'&&bank().length){
@@ -346,7 +443,7 @@ if(retry()){
  if(errors.length)fail(errors.join('・')+'行目を見直そう。')
  else {s.m[s.i]=1;s.seen[s.i]=true;s.unlocked=true;s.tips={};s.help[4]=0;show=false;top=true;log('manualSolved',s.i+1);msg='新しい答えを記録しました。残りの問題にも ⇄ が使えます。'}
 }else if(!t&&matches(s.i,s.rows[s.i])){
- if(s.early[s.i])msg='記録済みです。今は上段の見本にならって解こう。'
+ if(s.early[s.i])msg='記録済みです。今は絵の名前を英語で書こう。'
  else{s.pending=true;s.proof='';log('readingRequested',s.i+1)}
 }else if(!complete(s.i)){let errs=C[s.i].map((x,j)=>x[1]!==s.rows[s.i][j]?j+1:0).filter(Boolean);fail(errs.join('・')+'行目を見直そう。絵を押すと手がかり。',[s.i,errs])}
 else {s.times[s.i]=elapsed()-(s.qStart||0);s.solved++;top=true;log('正解',s.i+1);if(ids.every(done))go(1,'q')}
@@ -359,26 +456,42 @@ else s.p.push(i)}
 else if(a==='undo'){if(s.p.length>(t===1?1:0))s.p.pop()}
 else if(a==='reset')s.p=t===1?[0]:[]
 else if(a==='path'){let h=+(t===5);if(s.p.length<6||new Set(s.p.slice(0,6)).size!==6)fail('６問を並べよう。');else if(s.p[0]!==paths[h][0])fail('最初の札を見直そう。');else if(!valid(s.p.slice(0,6).map(j=>W[j+h*6])))fail('この順ではつながりません。',s.p.slice());else {log('closed',s.p.length);go(t+1)}}
-else if(a==='read'){if(s.read!==ring(+(t===6)).map(w=>w[0]).join(''))fail('読む場所を見直そう。',s.read);else go(t+1)}
+else if(a==='read'){if(s.read!==ring(+(t===6)).map(w=>w[0]).join(''))fail('読む場所を見直そう。',s.read);else {if(t===2){animateNine=true;log('changeFound')}go(t+1)}}
 else if(a==='nine'){if(s.nine.join('/')!=='NI/INU/NEKO')fail('３つの名前を見直そう。',s.nine.slice());else{go(4);s.tips={};log('sampleSolved')}}
 else if(k==='one'||a==='all'){if(a==='all')s.m.fill(s.m.every(Boolean)?0:1);else s.m[i]^=1;s.m.forEach((m,j)=>{if(m)s.seen[j]=true});fx=true;if(s.m.every(Boolean)){if(t!==5){go(5,s.v);msg='６問の新しい答えを記録しました。'}}else if(t>4)go(4,s.v)}
 else if(k==='view'){s.i=i;move('q')}
 else if(k==='swap'){s.swap=s.swap===i?-1:i;fx=true}
 else if(a==='keep'){if(s.swap<0||!valid(paths[1].map(j=>W[j+(s.swap===j?0:6)])))fail('輪がつながっていません。');else go(8)}
 else if(k==='strip'){s.strip=s.strip===i?-1:i;fx=true}
-else if(a==='apply'){if(s.strip<0||strip().join('').length!==11)fail('◇ の条件を見直そう。');else go(9)}
-else if(['cw','cc','spot'].includes(k)){let h=k==='spot'?+a[4]:i;s.r[h]=k==='spot'?i:(s.r[h]+(k==='cw'?5:1))%6;fx=true}
-else if(k==='place'){s.chosen=W[+a.slice(5)];log('placed',s.chosen)}
-else if(a==='remove'){s.chosen='';log('removed')}
-else if(a==='link'){
- let {ok,left}=assembly()
- log('joinCheck',{angles:s.r.slice(),center:s.chosen,left,ok})
- if(!s.chosen)fail('中央が空いています。')
- else if(!ok)fail('二つの輪がつながっていません。')
- else if(!s.chosen.includes('LIE'))msg='二つの輪はつながった。残っている指示は？'
- else {celebrate=true;go(10,'home')}
+else if(a==='apply'&&t===8){
+ let letters=extract(strip().join(''))
+ log('arrowUsed',{source:'now',letters})
+ if(s.strip!==1||letters!=='USE')fail('◇ の条件を見直そう。')
+ else{sent=true;go(9);log('instructionCompleted')}
 }
-else if(a==='again'&&confirm('試遊記録と感想を消して最初から遊びますか？ 残す場合はキャンセルし、先に記録を保存してください。')){s=fresh();top=true}
+else if(['cw','cc','spot'].includes(k)){let h=k==='spot'?+a[4]:i;s.r[h]=k==='spot'?i:(s.r[h]+(k==='cw'?5:1))%6;fx=true}
+else if(k==='send'&&t===9&&s.opened&&s.v==='record'){
+ let id=Number(a.slice(4)),prev=s.source
+ if(!Number.isInteger(id)||id<0||id>=16)return
+ s.source=id;sent=true
+ log('extractionUsed',{id,letters:middle(),previous:prev,angles:s.r.slice()})
+ move('home')
+}
+else if(a==='remove'&&t===9){let id=s.source;s.source=null;log('removed',{id})}
+else if(a==='link'&&t===9){
+ let result=assembly()
+ log('joinCheck',{angles:s.r.slice(),source:s.source,letters:middle(),...result})
+ if(!middle())fail('中央が空いています。')
+ else if(!result.ends)fail('二つの輪の両端を見直そう。')
+ else if(!result.ok)fail('この文字では、記録にある１語になりません。')
+ else if(!result.complete)fail('輪は閉じた。残っている指示は？')
+ else {celebrate=true;s.chosen=result.center;go(10,'home');log('cleared')}
+}
+else if(a==='again'&&confirm('試遊記録と感想を消して最初から遊びますか？ 残す場合はキャンセルし、先に記録を保存してください。')){
+ let previousReplay={at:new Date().toISOString(),totalMs:s.end}
+ s=fresh();s.previousReplay=previousReplay;log('replay',previousReplay);top=true
+}
+
 if(['route','undo','reset'].includes(k))log('pathState',s.p.map(N))
 if(['one','all','swap','strip','cw','cc','spot'].includes(k))log('state',{m:s.m.slice(),swap:s.swap,strip:s.strip,r:s.r.slice()})
 render(top||t!==s.t)
@@ -388,6 +501,13 @@ if(['cw','cc','spot'].includes(k)&&!matchMedia('(prefers-reduced-motion: reduce)
  if(g&&deg){
  g.style.transformOrigin=(h?264:136)+'px 76px'
  g.animate([{transform:'rotate('+deg+'deg)'},{transform:'rotate(0deg)'}],{duration:240,easing:'ease-out'})
+ }
+}
+if(fromArrow&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const el=root.querySelector('.delivery,.bridge em')
+ if(el){
+  const to=el.getBoundingClientRect()
+  el.animate([{transform:'translate('+(fromArrow.left-to.left)+'px,'+(fromArrow.top-to.top)+'px)',opacity:.6},{transform:'none',opacity:1}],{duration:350,easing:'ease-out'})
  }
 }
 if(celebrate&&origin){let replay=root.querySelector('.replay'),to=replay.getBoundingClientRect();replay.style.setProperty('--dx',(origin.left+origin.width/2-to.left-to.width/2)+'px');replay.style.setProperty('--dy',(origin.top+origin.height/2-to.top-to.height/2)+'px')}
