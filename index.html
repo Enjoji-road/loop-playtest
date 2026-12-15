@@ -156,9 +156,11 @@
 .iv .delivery{display:inline-block}
 @keyframes eraseInk{0%,18%{opacity:1}85%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.iv .oldInk{display:none}}
+.iv input[data-id]{text-transform:uppercase}
+.iv input[data-id]::placeholder{text-transform:none}
 </style></head><body><main></main><script>function mount(root){
 const C=[[["人参", "CARROT", "NINJIN", 1], ["砂", "SAND", "SUNA", 2], ["種", "SEED", "TANE", 1], ["宿題", "HOMEWORK", "SHUKUDAI", 1]], [["豆", "BEAN", "MAME", 4], ["丸い", "ROUND", "MARUI", 3], ["手紙", "LETTER", "TEGAMI", 4], ["試合", "MATCH", "SHIAI", 1], ["米", "RICE", "KOME", 4], ["軽い", "LIGHT", "KARUI", 3]], [["鷲", "EAGLE", "WASHI", 1], ["旅", "TRIP", "TABI", 4], ["嘘", "LIE", "USO", 2], ["時計", "CLOCK", "TOKEI", 4]], [["蟻", "ANT", "ARI", 1], ["林檎", "APPLE", "RINGO", 4], ["風", "WIND", "KAZE", 2], ["肉", "MEAT", "NIKU", 2], ["骨", "BONE", "HONE", 3]], [["芝", "GRASS", "SHIBA", 1], ["蟹", "CRAB", "KANI", 3], ["塩", "SALT", "SHIO", 4], ["鷲", "EAGLE", "WASHI", 1]], [["歴史", "HISTORY", "REKISHI", 1], ["子犬", "PUPPY", "KOINU", 5], ["海", "SEA", "UMI", 2], ["牙", "FANG", "KIBA", 3], ["壁", "WALL", "KABE", 2]]],W=[1,2].flatMap(k=>C.map(c=>c.map(x=>x[k][x[3]-1]).join('')))
-const version='v0.6.1-playtest'
+const version='v0.6.2-playtest'
 const iconIDs=[[0,1,2,3],[4,5,6,7,8,9],[10,11,12,13],[14,15,16,17,18],[30,19,20,10],[21,22,23,24,31]]
 const centers=[[137,140],[354,140],[595,140],[812,149],[1026,150],[1246,145],[125,386],[355,391],[579,391],[794,390],[1013,389],[1252,397],[123,616],[356,619],[576,619],[789,618],[1015,617],[1247,618],[121,826],[350,825],[573,826],[789,825],[1008,825],[1248,825],[119,1033],[350,1039],[564,1032],[779,1037],[1017,1036],[1254,1034]]
 const icon=n=>{if(n>=30)return '<span class="icon newicon n'+n+'"></span>';let [x,y]=centers[n],w=[241,241,218,199,207][Math.floor(n/6)],h=[234,213,213,195,204][Math.floor(n/6)]
@@ -196,7 +198,7 @@ if(s.t===9&&s.opened)return journal()
 if(s.t===3)return record()+nine()+archiveI()+eleven()
 return '<div class="book">'+record()+'</div>'+(s.t>0&&s.t<8?'<details><summary>これまでの答え</summary>'+ids.map(i=>row(N(i)+word(W[i])+(s.t>=5||s.seen[i]?word(W[i+6]):''))).join('')+'</details>':'')+'<div class="samples">'+cap('見　本')+nine()+eleven()+'</div>'}
 const tips=['根菜 砂時計の中 芽のもと 家で解く課題','一粒 形・〇〇い 便箋と封筒 チームの対戦 穀物 重いの反対','白い頭の猛禽 短い旅行 真実の反対 壁掛け','働き者の虫 果物 吹くもの 食肉全般 一本','庭に敷く草 横歩き 食卓の調味料 大型の猛禽','過去を学ぶ教科 幼い犬 水平線まで続く水 蛇の歯一本・Fから れんがの構造物'].map(s=>s.split(' '))
-const key='loop-playtest.v61.player', paths=[[0,5,3,1,4,2],[3,0,4,2,1,5]], ids=[0,1,2,3,4,5],N=i=>'0'+(i+1)
+const key='loop-playtest.v62.player', paths=[[0,5,3,1,4,2],[3,0,4,2,1,5]], ids=[0,1,2,3,4,5],N=i=>'0'+(i+1)
 const hints=[
 ['絵の下のことばも参考に。英語を１行ずつ。','絵を押すと日本語、もう一度押すと綴りを確認できます。'],
 ['NEXT を押すと、どの問題に進む？','これまでの解答記録を見返そう。','答えの最初と最後の文字に注目。','前の答えの末尾と次の先頭をそろえて、一周できる順番を探そう。','CASH の次は HYENA。最後は CASH へ。','01 → 06 → 04 → 02 → 05 → 03 → 01'],
@@ -215,7 +217,7 @@ function fresh(t=0){return {source:null,opened:false,early:ids.map(()=>null),pen
 let animateNine=false, sent=false, celebrate=false,s=fresh(),persist=true,msg='',show=false,fx=false
 try{
  let raw=localStorage.getItem(key)
- let d=JSON.parse(raw??localStorage.getItem('loop-playtest.v60.player')??localStorage.getItem('loop-playtest.v52.player')??localStorage.getItem('loop-playtest.v51.player'))
+ let d=JSON.parse(raw??localStorage.getItem('loop-playtest.v61.player')??localStorage.getItem('loop-playtest.v60.player')??localStorage.getItem('loop-playtest.v52.player')??localStorage.getItem('loop-playtest.v51.player'))
  if(!raw&&['v0.5.1-playtest','v0.5.2-playtest'].includes(d?.version)){
    if(!d.early){d.early=ids.map(()=>null);d.pending=false;d.proof=''}
    d.importedFrom=d.version;d.version=version
@@ -228,7 +230,9 @@ try{
  if(!raw&&d?.version==='v0.6.0-playtest'){
   d.importedFrom=d.version;d.version=version
  }
- if(!raw&&d){
+ if(!raw&&d?.version==='v0.6.1-playtest'){
+  d.importedFrom=d.version;d.version=version
+ }else if(!raw&&d){
   d.answers=ids.map(()=>'');d.manualFirst=null
  }
  if(d&&Array.isArray(d.answers)&&d.answers.length===6&&d.answers.every((v,i)=>typeof v==='string'&&/^[A-Z]*$/.test(v)&&v.length<=W[i+6].length)&&Array.isArray(d.nine)&&d.nine.length===3&&(d.source===null||Number.isInteger(d.source)&&d.source>=0&&d.source<16)&&Array.isArray(d.early)&&d.early.length===6&&typeof d.proof==='string'&&/^[A-Z]*$/.test(d.proof)&&d.version===version&&Number.isInteger(d.t)&&d.t>=0&&d.t<=10&&ids.includes(d.i)&&['q','home','record'].includes(d.v)&&C.every((c,i)=>c.every((x,j)=>/^[A-Z]*$/.test(d.rows[i][j])&&d.rows[i][j].length<=x[1].length&&(i>=d.solved||d.rows[i][j]===x[1])))&&d.r.length===2&&d.r.every(x=>ids.includes(x))&&d.p.every(x=>ids.includes(x))&&[...d.nine,d.read,d.chosen].every(v=>/^[A-Z]*$/.test(v))&&d.m.length===6&&d.m.every(v=>v===0||v===1)&&Array.isArray(d.log)&&d.opt&&d.seen&&d.notes&&d.times&&d.help&&d.tips)s=d
@@ -238,7 +242,7 @@ const log=(action,detail=null)=>{s.log.push({ms:s.started?elapsed():0,at:new Dat
 function go(t,v='record'){s.t=t;s.v=v;if(t===10)s.end=elapsed();s.p=t===1?[0]:[];s.read='';show=false;log('到達',t)}
 const b=(a,t,c='')=>'<button type="button" data-a="'+a+'" class="'+c+'">'+t+'</button>', row=x=>'<div class="row">'+x+'</div>',box=x=>'<section>'+x+'</section>',cap=x=>'<small>'+x+'</small>',title=x=>'<h2>'+x+'</h2>',word=w=>'<strong><i>'+w[0]+'</i>'+w.slice(1,-1)+'<i>'+w.slice(-1)+'</i></strong>',complete=i=>C[i].every((x,j)=>s.rows[i][j]===x[1]),done=i=>i<s.solved,valid=q=>q.every((w,i)=>w.slice(-1)===q[(i+1)%6][0]),ring=h=>paths[h].map(i=>W[i+h*6]),pair=w=>w[0]+w.slice(-1)
 const cells=(w,n,mark=[])=>'<div class="cells">'+Array.from({length:n},(_,j)=>'<span class="'+(mark.includes(j)?'hit ':'')+(j>=11?'over':'')+'">'+(w[j]||'')+'</span>').join('')+'</div>'
-const inp=(id,v,n,ph='')=>'<input data-id="'+id+'" aria-label="'+(id[0]==='q'?(retry()?'記入 ':'英語 ')+(+id.slice(1)+1):ph||id)+'" value="'+v+'" maxlength="'+n+'" placeholder="'+ph+'" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">'
+const inp=(id,v,n,ph='')=>'<input data-id="'+id+'" aria-label="'+(id[0]==='q'?(retry()?'記入 ':'英語 ')+(+id.slice(1)+1):ph||id)+'" value="'+v+'" data-limit="'+n+'" placeholder="'+ph+'" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">'
 const patterns=['N＿','I＿U','N＿＿O']
 function archiveI(){return '<details><summary>解答記録　Ⅰ</summary>'+paths[0].map(i=>row(N(i)+word(W[i]))).join('')+'</details>'}
 function nine(){
@@ -351,7 +355,7 @@ return (t===8?cap('◇　04')+box(row('<div>今<br>'+word('ALIEN')+'</div><div>�
 function archive(){return '<details><summary>解答記録　Ⅰ ／ Ⅱ</summary>'+ids.map(i=>row(N(i)+word(W[i])+word(W[i+6]))).join('')+'</details>'}
 function render(top=true){
 let t=s.t,hi=retry()?['見本の「今」と、前に解いた絵を比べよう。','好きな１問で、絵の名前を日本語の読みで書いてみよう。','絵を２回押すと綴りを確認できます。']:hints[t],n=s.help[t]||0
-root.innerHTML='<div class="iv g'+s.opt.ends+(t===10?' clear':'')+(celebrate?' win':'')+'">'+'<header>'+b('home',logo(),'mini')+(s.started&&t<10?b('q','問題')+b('record','記録'):'')+(t<10?b('hint','ヒント'):'')+'</header>'+(!persist?'この画面を閉じると記録が消えます。':'')+(show?box(hi.slice(0,n).join('<br>')+(n<hi.length?b('more','次のヒント'):'')+b('hide','閉じる')):'')+'<article>'+(s.v==='home'?home():s.v==='q'?question():notebook())+'</article>'+(msg?'<aside role="status">'+msg+'</aside>':'')+(s.started?feedback():'')+'<footer>LOOP　 /　 PLAYTEST　 06.1</footer></div>'
+root.innerHTML='<div class="iv g'+s.opt.ends+(t===10?' clear':'')+(celebrate?' win':'')+'">'+'<header>'+b('home',logo(),'mini')+(s.started&&t<10?b('q','問題')+b('record','記録'):'')+(t<10?b('hint','ヒント'):'')+'</header>'+(!persist?'この画面を閉じると記録が消えます。':'')+(show?box(hi.slice(0,n).join('<br>')+(n<hi.length?b('more','次のヒント'):'')+b('hide','閉じる')):'')+'<article>'+(s.v==='home'?home():s.v==='q'?question():notebook())+'</article>'+(msg?'<aside role="status">'+msg+'</aside>':'')+(s.started?feedback():'')+'<footer>LOOP　 /　 PLAYTEST　 06.2</footer></div>'
 views.disconnect()
 if(t===9&&s.v==='record'){
  for(let [selector,id] of [['.ledger','answers'],['.book svg','rings'],['[data-a=send12]','rings'],['.nineNow','nine'],['[data-a=send14]','now'],['[data-a=send15]','before']]){
@@ -375,9 +379,12 @@ sent=false
 if(fx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){root.querySelectorAll('.sheet .cells span,.hit,#out,strong').forEach(el=>el.animate?.([{color:'transparent'},{color:'currentColor'}],280));fx=false}
 save()
 }
+// Keep marked text and cursor positions under keyboard control until editing ends.
+const composing=new WeakSet()
+const letters=(el,raw=el.value)=>raw.normalize('NFKC').toUpperCase().replace(/[^A-Z]/g,'').slice(0,Number(el.dataset.limit))
 function caret(el){
  if(!/^[qn]/.test(el?.dataset?.id||''))return
- let pos=el.selectionStart
+ let pos=letters(el,el.value.slice(0,el.selectionStart)).length
  el.previousElementSibling.querySelectorAll('span').forEach((x,j)=>x.classList.toggle('current',j===pos))
 }
 root.addEventListener('toggle',e=>{
@@ -385,12 +392,26 @@ root.addEventListener('toggle',e=>{
 },true)
 root.onkeyup=e=>caret(e.target)
 root.onfocusin=e=>caret(e.target)
-root.oncompositionend=e=>root.oninput({target:e.target});root.oninput=e=>{
-let el=e.target,id=el.dataset.id
-if(el.tagName==='TEXTAREA'){s.notes[+el.dataset.survey]=el.value;save();return}
-if(!id||e.isComposing)return
-let v=el.value.normalize('NFKC').toUpperCase().replace(/[^A-Z]/g,'').slice(0,el.maxLength)
-if(el.value!==v)el.value=v;caret(el)
+root.addEventListener('compositionstart',e=>{if(e.target.dataset.id)composing.add(e.target)})
+root.addEventListener('compositionend',e=>{
+ composing.delete(e.target)
+ if(e.target.dataset.id)syncAnswer(e.target)
+})
+root.oninput=e=>{
+ const el=e.target
+ if(el.tagName==='TEXTAREA'){s.notes[+el.dataset.survey]=el.value;save();return}
+ if(el.dataset.id&&!e.isComposing&&!composing.has(el))syncAnswer(el)
+}
+root.addEventListener('focusout',e=>{
+ const el=e.target
+ if(!el.dataset.id||!root.contains(el)||composing.has(el))return
+ const clean=letters(el)
+ if(el.value!==clean)el.value=clean
+})
+function syncAnswer(el){
+ if(!root.contains(el))return
+ const id=el.dataset.id,v=letters(el)
+ caret(el)
 if(retry()&&v&&(id[0]==='q'||id==='reading')&&s.manualFirst==null){
  s.manualFirst=s.i;log('manualStarted',{card:s.i+1})
 }
@@ -403,7 +424,7 @@ else if(id[0]==='n'){
 else {(retry()?s.draft:s.rows)[s.i][+id[1]]=v;el.previousElementSibling.querySelectorAll('span').forEach((x,i)=>x.textContent=v[i]||'');if(!retry())root.querySelector('#out').textContent=output()}
 save()
 }
-root.onkeydown=e=>{if(e.isComposing||e.key!=='Enter'||!e.target.dataset.id)return;e.preventDefault();let els=[...root.querySelectorAll('input[data-id^="'+e.target.dataset.id[0]+'"]')],next=els[els.indexOf(e.target)+1];if(next)next.focus();else if(retry()&&e.target.dataset.id[0]==='q')root.querySelector('[data-id=reading]').focus();else if(e.target.dataset.id==='proof')root.querySelector('[data-a=prove]').click();else if(e.target.dataset.id[0]==='n')root.querySelector('[data-a=nine]')?.click();else root.querySelector('[data-a=check],[data-a=read]')?.click()}
+root.onkeydown=e=>{if(e.isComposing||composing.has(e.target)||e.keyCode===229||e.key!=='Enter'||!e.target.dataset.id)return;e.preventDefault();let els=[...root.querySelectorAll('input[data-id^="'+e.target.dataset.id[0]+'"]')],next=els[els.indexOf(e.target)+1];if(next)next.focus();else if(retry()&&e.target.dataset.id[0]==='q')root.querySelector('[data-id=reading]').focus();else if(e.target.dataset.id==='proof')root.querySelector('[data-a=prove]').click();else if(e.target.dataset.id[0]==='n')root.querySelector('[data-a=nine]')?.click();else root.querySelector('[data-a=check],[data-a=read]')?.click()}
 let touch=null,block=0
 root.onpointerdown=e=>{let g=e.target.closest('.final [data-ring]');if(g&&s.opt.turn!==0&&s.t===9)touch=[+g.dataset.ring,e.clientX,e.clientY]}
 root.onpointercancel=()=>touch=null
